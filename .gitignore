@@ -8,3 +8,4 @@ htmlcov/
 _site/
 instance/
 *.log
+dump.rdb
