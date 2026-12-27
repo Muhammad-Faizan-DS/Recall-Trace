@@ -93,6 +93,20 @@ body > footer { max-width: 1440px; font-size: .82rem; }
 .preview-check > span { width: 28px; height: 28px; min-width: 28px; border: 1px solid #dae6df; background: #f2f7f2; border-radius: 50%; display: grid; place-items: center; color: #72936c; font-size: .7rem; }
 .preview-check strong { font-size: .78rem; }
 .preview-check p { font-size: .74rem; line-height: 1.8; color: #637580; margin: .3rem 0 0; }
+.preview-timeline { padding-left: .3rem; }
+.preview-timeline-event { display: flex; gap: 1rem; position: relative; padding-bottom: 1.5rem; }
+.preview-timeline-event:last-child { padding-bottom: 0; }
+.preview-timeline-event:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 36px; bottom: 0; width: 2px; background: var(--preview-line); }
+.preview-timeline-marker { width: 32px; height: 32px; min-width: 32px; border-radius: 50%; display: grid; place-items: center; font-size: .68rem; font-weight: 700; flex-shrink: 0; }
+.marker-source { background: #e8f0e7; color: #3b6640; border: 1px solid #c4d8c0; }
+.marker-trace { background: #eaf2f6; color: #3e6e82; border: 1px solid #c7dce7; }
+.marker-hold { background: #fff4dc; color: #906a19; border: 1px solid #f4e5bd; }
+.marker-notify { background: #edf2f5; color: #4e6878; border: 1px solid #e0e8ee; }
+.marker-review { background: #f2edf5; color: #6b5080; border: 1px solid #e0d5e9; }
+.preview-timeline-event > div:last-child { flex: 1; padding-top: .25rem; }
+.preview-timeline-event strong { font-size: .82rem; font-weight: 600; display: block; margin-bottom: .25rem; }
+.preview-timeline-event p { font-size: .74rem; line-height: 1.8; color: #637580; margin: 0; }
+.preview-timeline-event a { font-weight: 550; font-size: .72rem; }
 :focus-visible { outline: 2px solid #3e7181; outline-offset: 2px; border-radius: 3px; }
 .preview-navigation a:focus-visible { outline-offset: -2px; }
 .preview-hero .btn-light:focus-visible { outline-color: #274135; }

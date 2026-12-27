@@ -3,8 +3,50 @@
 <div class="preview-card p-4 mb-4">
   <div class="section-heading mb-3"><div class="d-flex flex-wrap align-items-center gap-2"><span class="status-pill status-warning">Sample · awaiting review</span><span class="status-pill status-neutral">Source lot C10</span></div><button class="btn btn-outline-secondary btn-sm" type="button" disabled>Submit for approval</button></div>
   <h2 class="h4">Switch contact inconsistency</h2>
-  <p class="mb-0 muted">A fictional supplier report identifies an intermittent contact issue in component lot C10. Review its posted production relationships and separate component stock from finished-lamp exposure before coordinating a response.</p>
+  <p class="mb-0 muted">A fictional supplier report identifies an intermittent contact issue in component lot C10. This page walks through each stage of the investigation: identifying the source, tracing recorded production relationships, separating component stock from finished-lamp exposure, and coordinating a response.</p>
 </div>
+
+<article class="preview-card p-4 mb-4">
+  <div class="section-heading"><div><p class="eyebrow">Investigation timeline</p><h2 class="h4 mb-0">How the C10 investigation unfolds</h2></div></div>
+  <div class="preview-timeline">
+    <div class="preview-timeline-event">
+      <div class="preview-timeline-marker marker-source" aria-hidden="true">1</div>
+      <div>
+        <strong>Supplier report received</strong>
+        <p>Aurora Electrics received a quality report from the fictional supplier identifying intermittent contact failure in switch component lot C10. Two hundred switches were originally received in goods receipt GR-001.</p>
+      </div>
+    </div>
+    <div class="preview-timeline-event">
+      <div class="preview-timeline-marker marker-trace" aria-hidden="true">2</div>
+      <div>
+        <strong>Recorded genealogy traced</strong>
+        <p>The system follows posted production relationships. Run A consumed 100 C10 switches to produce 100 L1 lamps. Run B consumed 50 C10 switches to produce 50 L2 lamps. Lot L3 and shipment S3 originate from unrelated lot C11 and are excluded from scope.</p>
+      </div>
+    </div>
+    <div class="preview-timeline-event">
+      <div class="preview-timeline-marker marker-hold" aria-hidden="true">3</div>
+      <div>
+        <strong>Affected stock placed on hold</strong>
+        <p>40 L1 lamps and 50 unused C10 switches remain on hand and are held. The 60 L1 lamps in shipment S1 and 50 L2 lamps in S2 have already been dispatched. <a href="{{ url_for('preview_page', page='stock') }}">View stock positions →</a></p>
+      </div>
+    </div>
+    <div class="preview-timeline-event">
+      <div class="preview-timeline-marker marker-notify" aria-hidden="true">4</div>
+      <div>
+        <strong>Recipient-specific notices drafted</strong>
+        <p>Two draft notices prepared: one for Northstar Retail (60 lamps via S1) and one for Westbridge Stores (50 lamps via S2). Each notice states the recorded exposure for that specific recipient. <a href="{{ url_for('preview_page', page='notices') }}">View draft notices →</a></p>
+      </div>
+    </div>
+    <div class="preview-timeline-event">
+      <div class="preview-timeline-marker marker-review" aria-hidden="true">5</div>
+      <div>
+        <strong>Independent approval required</strong>
+        <p>The investigation scope, held stock and draft notices await review by a different MFA-verified team member. This approval is independent and cannot be performed by the investigation creator.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
 <div class="row g-3 mb-4">
   {% for value, label, detail in [('150', 'Potentially affected lamps', '100 from Run A + 50 from Run B'), ('110', 'Dispatched lamps', '60 in S1 + 50 in S2'), ('40', 'Remaining lamps', 'Lot L1 · on hold'), ('50', 'Unused switches', 'C10 · separate component SKU')] %}
   <div class="col-6 col-xl-3"><article class="preview-card metric"><span class="metric-label">{{ label }}</span><strong>{{ value }}</strong><small>{{ detail }}</small></article></div>
@@ -12,7 +54,7 @@
 </div>
 <article class="preview-card p-4 mb-4">
   <div class="section-heading"><div><p class="eyebrow">Recorded genealogy</p><h2 class="h4 mb-0">Follow the evidence path</h2></div><span class="status-pill status-success">Complete sample scope</span></div>
-  <p class="small muted">Each connection represents a posted production or shipment event. L3 and S3 originate from unrelated lot C11 and are excluded.</p>
+  <p class="small muted">Each connection below represents a posted production or shipment event. The system traces only recorded relationships: Run A and Run B consumed switches from C10, so their output lots L1 and L2 are in scope. L3 and S3 originate from unrelated lot C11 and are explicitly excluded.</p>
   <div class="preview-graph-wrap">
     <svg class="preview-graph" xmlns="http://www.w3.org/2000/svg" width="950" height="350" viewBox="0 0 950 350" role="img" aria-labelledby="graph-title graph-desc">
       <title id="graph-title">Recorded genealogy from C10 to lamps L1 and L2 and shipments S1 and S2</title>
@@ -37,15 +79,23 @@
 <article class="preview-card p-4 mb-4">
   <div class="section-heading"><div><p class="eyebrow">Quantities by SKU and base unit</p><h2 class="h4 mb-0">Keep unlike products separate</h2></div></div>
   <div class="table-responsive"><table class="table preview-table"><thead><tr><th>SKU</th><th>Produced</th><th>Dispatched</th><th>Current stock</th><th>Unit</th></tr></thead><tbody><tr><td><strong>LAMP-01</strong><small>Finished desk lamp</small></td><td>150</td><td>110</td><td>40</td><td>lamp</td></tr><tr><td><strong>SWITCH-01</strong><small>Source switch component</small></td><td>Not produced</td><td>Not dispatched</td><td>50</td><td>switch</td></tr></tbody></table></div>
-  <p class="small muted mb-0">Do not add the 50 unused switches to the 150 potentially affected finished lamps. Acknowledgement is also distinct from verified physical recovery.</p>
+  <p class="small muted mb-0">Do not add the 50 unused switches to the 150 potentially affected finished lamps. Switches and lamps are different SKUs with different base units. <a href="{{ url_for('preview_page', page='stock') }}">See the full stock journal →</a></p>
 </article>
-<div class="row g-4">
+<div class="row g-4 mb-4">
   <div class="col-lg-7"><article class="preview-card p-4 h-100"><div class="section-heading"><div><p class="eyebrow">Independent review</p><h2 class="h4 mb-0">Response checklist</h2></div></div>
-    <div class="preview-check"><span aria-hidden="true">✓</span><div><strong>Review recorded genealogy</strong><p>The fictional C10 scope includes L1/L2 and excludes L3/S3.</p></div></div>
-    <div class="preview-check"><span aria-hidden="true">2</span><div><strong>Obtain an independent approval</strong><p>In the full application, a different recently MFA-verified reviewer approves the current complete scope.</p></div></div>
-    <div class="preview-check"><span aria-hidden="true">3</span><div><strong>Review recipient notices and recovery</strong><p>Never treat an email attempt or acknowledgement as proof of recovered product.</p></div></div>
+    <div class="preview-check"><span aria-hidden="true">✓</span><div><strong>Review recorded genealogy</strong><p>The fictional C10 scope includes L1 and L2 (via Run A and Run B) and excludes L3 and S3 (lot C11, no recorded relationship).</p></div></div>
+    <div class="preview-check"><span aria-hidden="true">2</span><div><strong>Obtain an independent approval</strong><p>In the full application, a different recently MFA-verified reviewer approves the current complete scope. The investigator who created the case cannot approve it.</p></div></div>
+    <div class="preview-check"><span aria-hidden="true">3</span><div><strong>Review recipient notices and recovery</strong><p>Never treat an email attempt or acknowledgement as proof of recovered product. Each recipient gets a notice specific to their shipment. <a href="{{ url_for('preview_page', page='notices') }}">View the draft notices →</a></p></div></div>
     <button type="button" class="btn btn-outline-secondary" disabled>Approval actions are disabled in this demo</button>
   </article></div>
-  <div class="col-lg-5"><article class="preview-card p-4 h-100"><p class="eyebrow">Source evidence · fictional</p><h2 class="h4">Supplier quality report</h2><p class="muted">“Intermittent switch contact identified during the sample supplier review. Please inspect recorded downstream exposure from component lot C10.”</p><hr><p class="small mb-1"><strong>Document status:</strong> Sample metadata only</p><p class="small muted">No real evidence file is included in this public preview. Scanning, approval, uploads and downloads are disabled.</p><a href="{{ url_for('preview_page', page='evidence') }}">Explore evidence controls →</a></article></div>
+  <div class="col-lg-5"><article class="preview-card p-4 h-100"><p class="eyebrow">Source evidence · fictional</p><h2 class="h4">Supplier quality report</h2><p class="muted">"Intermittent switch contact identified during the sample supplier review. Please inspect recorded downstream exposure from component lot C10."</p><hr><p class="small mb-1"><strong>Document status:</strong> Sample metadata only</p><p class="small muted">No real evidence file is included in this public preview. Scanning, approval, uploads and downloads are disabled.</p><a href="{{ url_for('preview_page', page='evidence') }}">Explore evidence controls →</a></article></div>
 </div>
+<article class="preview-card p-4">
+  <div class="section-heading"><div><p class="eyebrow">Continue exploring</p><h2 class="h4 mb-0">Related workspace pages</h2></div></div>
+  <div class="row g-3">
+    {% for page, title, text in [('stock', 'Stock & lots', 'View C10 stock positions, lot L1 hold status and the full goods receipt journal.'), ('notices', 'Notices', 'Read the two draft notices for Northstar Retail and Westbridge Stores.'), ('evidence', 'Evidence & reports', 'See quarantined evidence files, scanner controls and scoped export rules.'), ('access', 'Company access', 'Review explicit grants, scoped roles and independent reviewer requirements.')] %}
+    <div class="col-md-6 col-xl-3"><a class="preview-module preview-card" href="{{ url_for('preview_page', page=page) }}"><h3 class="h5">{{ title }} <span aria-hidden="true">↗</span></h3><p>{{ text }}</p><span class="small">Explore →</span></a></div>
+    {% endfor %}
+  </div>
+</article>
 {% endblock %}
