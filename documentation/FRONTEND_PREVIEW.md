@@ -1,6 +1,6 @@
 # Read-only frontend preview
 
-**Live preview:** [RecallTrace on GitHub Pages](https://muhammad-faizan-1606.github.io/Recall-Trace/). No login is required. [The publishing workflow succeeded](https://github.com/Muhammad-Faizan-1606/Recall-Trace/actions/runs/41818371923) after the owner enabled Pages; HTTPS is enforced. The deployed artifact matches the tested source. Its local static browser checks passed all eight screens at desktop/mobile widths. A direct public HTTP/browser check from the managed environment remains unavailable because that hostname is outside its active network allowlist.
+**Live preview:** [RecallTrace on GitHub Pages](https://muhammad-faizan-ds.github.io/Recall-Trace/). No login is required. [The publishing workflow succeeded](https://github.com/Muhammad-Faizan-1606/Recall-Trace/actions/runs/41818371923) after the owner enabled Pages; HTTPS is enforced. The deployed artifact matches the tested source. Its local static browser checks passed all eight screens at desktop/mobile widths. A direct public HTTP/browser check from the managed environment remains unavailable because that hostname is outside its active network allowlist.
 
 The owner requested a public frontend demonstration while email, Redis and worker/scanner hosting are arranged. This preview displays fictional sample screens with the application's shared Jinja base and locally served styles. It does not connect to the real database, storage, authentication or external delivery services.
 
@@ -14,7 +14,7 @@ The current free publishing route is GitHub Pages. Render rejected the explicit 
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. Run or rerun **Publish read-only frontend preview** in Actions. This workflow is already configured; it needs no provider credentials.
 
-The published address is `https://muhammad-faizan-1606.github.io/Recall-Trace/`. Verify each future workflow result before claiming a new release is live. The workflow renders the fictional views, copies public assets only, and uploads a static artifact. It publishes no application source, configuration, credentials or business database. Static hosting does not carry Flask's response headers; the HTML includes a restrictive CSP and no-index metadata, with no authentication or writable endpoints.
+The published address is `https://muhammad-faizan-ds.github.io/Recall-Trace/`. Verify each future workflow result before claiming a new release is live. The workflow renders the fictional views, copies public assets only, and uploads a static artifact. It publishes no application source, configuration, credentials or business database. Static hosting does not carry Flask's response headers; the HTML includes a restrictive CSP and no-index metadata, with no authentication or writable endpoints.
 
 The exporter can also be verified independently:
 

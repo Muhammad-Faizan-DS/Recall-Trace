@@ -15,7 +15,7 @@ hold need a *second, MFA-verified person* (the "four-eyes" rule).
 
 | Link | What it is | Login needed? |
 |---|---|---|
-| **[Read-only preview](https://muhammad-faizan-1606.github.io/Recall-Trace/)** | Static walkthrough of a fictional recall investigation (C10 switch lot). Browse the dashboard, trace graph, stock, catalog, notices and evidence screens with sample data. No server, no signup. | No |
+| **[Read-only preview](https://muhammad-faizan-ds.github.io/Recall-Trace/)** | Static walkthrough of a fictional recall investigation (C10 switch lot). Browse the dashboard, trace graph, stock, catalog, notices and evidence screens with sample data. No server, no signup. | No |
 | [Live backend](https://recall-trace-three.vercel.app) | Full application on Vercel + Supabase PostgreSQL + Upstash Redis. Free tiers, so the first request may take ~8 s to wake. Uploads stay quarantined (no malware scanner configured). | Yes (seed accounts) |
 
 > Start with the **read-only preview** to see the screens and data model without waiting for a cold start or creating an account.
@@ -358,9 +358,9 @@ The read-only preview needs no database: `RECALLTRACE_PREVIEW=read-only` and
 ## Acknowledgements
 
 - **Course:** Web Engineering (CSE601330). The project follows the supplied Flask project rubric (`references/Flask_Project_Rubric.pdf`).
-- **Team:** [add the names of the students who built and can explain this project]
+- **Built by:** Muhammad Faizan
 - **Third-party material:** [Bootstrap](https://getbootstrap.com/) 5.3.8 (MIT License, `app/static/vendor/BOOTSTRAP-LICENSE`); [Poppins](https://github.com/itfoundry/Poppins) and [Montserrat](https://github.com/JulietaUla/Montserrat) and [Noto Nastaliq Urdu](https://github.com/notofonts/nastaliq) (SIL Open Font License 1.1, `app/static/vendor/fonts/`); the interface icons and status glyphs in `app/static/brand/` were drawn for RecallTrace; the open-source Python packages listed in `requirements.in`; the public Supabase root certificate in `certs/`.
-- **AI assistance:** this project was developed with the help of an AI coding agent (OpenAI Codex), as recorded in `AGENTS.md`, `STATUS.md` and `DECISIONS.md`. [Edit this line to match your course's disclosure policy and describe which parts you wrote or reviewed yourselves.]
+- **AI assistance:** this project was developed with the help of AI coding agents (OpenAI Codex and Claude), as recorded in the commit history, `AGENTS.md`, `STATUS.md` and `DECISIONS.md`.
 
 ## Further documentation
 
@@ -385,7 +385,7 @@ An isolated **read-only frontend preview** is also available for browsing fictio
 
 **[Open the live application](https://recall-trace-three.vercel.app)** — the real Flask backend on Vercel with Supabase PostgreSQL and Upstash Redis; sign in with the owner account created by the deploy workflow. Uploads stay quarantined because no malware scanner is configured.
 
-**[Open the public frontend preview](https://muhammad-faizan-1606.github.io/Recall-Trace/)** — fictional sample data, read-only, no login required. This does not activate the production backend.
+**[Open the public frontend preview](https://muhammad-faizan-ds.github.io/Recall-Trace/)** — fictional sample data, read-only, no login required. This does not activate the production backend.
 
 See [STATUS.md](STATUS.md) for executed checks and limitations, [the Core guide](documentation/CORE_GUIDE.md) for a demonstration walkthrough, and [deployment and recovery](documentation/DEPLOYMENT.md) for external hosting requirements. A runnable university demonstration is distinct from a verified public business deployment.
 

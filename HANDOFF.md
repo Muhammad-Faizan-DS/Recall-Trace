@@ -4,7 +4,7 @@
 
 The user selected RecallTrace after comparing procurement, paper trading, recall investigation and dataset review projects. They want a distinctive, substantial web development course project rather than a familiar inventory application. Keep the product centered on investigation, traceability evidence and an approved recall response.
 
-The team has four or more active builders and more than four weeks before submission. The exact deadline, weekly availability, team names and production hosting budget have not been specified. Use the dependency-based milestones and avoid inventing commitments. These details do not block local implementation.
+The project has one builder, Muhammad Faizan, and more than four weeks before submission. The exact deadline, weekly availability and production hosting budget have not been specified. Use the dependency-based milestones and avoid inventing commitments. These details do not block local implementation.
 
 ## Current scope and implementation
 
