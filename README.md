@@ -11,8 +11,14 @@ It is a Flask / Jinja2 / PostgreSQL web application built for **Web Engineering 
 belongs to a company (multi-tenancy), and risky actions such as approving a recall or releasing a quality
 hold need a *second, MFA-verified person* (the "four-eyes" rule).
 
-- **Live backend:** <https://recall-trace-three.vercel.app> (Vercel + Supabase PostgreSQL + Upstash Redis). Free tiers may be slow to wake. Uploads stay quarantined there because no malware scanner is configured.
-- **Read-only preview (fictional data, no login):** <https://muhammad-faizan-1606.github.io/Recall-Trace/>
+### Try it
+
+| Link | What it is | Login needed? |
+|---|---|---|
+| **[Read-only preview](https://muhammad-faizan-1606.github.io/Recall-Trace/)** | Static walkthrough of a fictional recall investigation (C10 switch lot). Browse the dashboard, trace graph, stock, catalog, notices and evidence screens with sample data. No server, no signup. | No |
+| [Live backend](https://recall-trace-three.vercel.app) | Full application on Vercel + Supabase PostgreSQL + Upstash Redis. Free tiers, so the first request may take ~8 s to wake. Uploads stay quarantined (no malware scanner configured). | Yes (seed accounts) |
+
+> Start with the **read-only preview** to see the screens and data model without waiting for a cold start or creating an account.
 
 ---
 
